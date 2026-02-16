@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fitness AI Trainer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🤖 Fitness AI Trainer</h2>
+
+    <label>Fitness Goal:</label>
+    <select id="goal">
+        <option value="lose">Lose Weight</option>
+        <option value="gain">Gain Muscle</option>
+        <option value="fit">Stay Fit</option>
+    </select>
+
+    <label>Experience Level:</label>
+    <select id="level">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+    </select>
+
+    <button onclick="generatePlan()">Get Workout Plan</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+    function generatePlan() {
+        let goal = document.getElementById("goal").value;
+        let level = document.getElementById("level").value;
+        let output = document.getElementById("output");
+
+        let plan = "";
+
+        if (goal === "lose") {
+            if (level === "beginner") {
+                plan = "🚶 30 min walking + 🧘 stretching";
+            } else if (level === "intermediate") {
+                plan = "🏃 20 min running + 🔥 HIIT";
+            } else {
+                plan = "🔥 HIIT + 🏋️ full body workout";
+            }
+        }
+
+        if (goal === "gain") {
+            if (level === "beginner") {
+                plan = "🏋️ Light weights + 🍗 high protein diet";
+            } else if (level === "intermediate") {
+                plan = "🏋️ Push/Pull workouts + 💪 strength training";
+            } else {
+                plan = "🏋️ Heavy lifting + 📈 progressive overload";
+            }
+        }
+
+        if (goal === "fit") {
+            plan = "🤸 Cardio + 🧘 Yoga + 🏋️ light strength training";
+        }
+
+        output.innerHTML = "AI Recommendation:<br>" + plan;
+    }
+</script>
+
+</body>
+</html>

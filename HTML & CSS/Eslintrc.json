@@ -1,0 +1,66 @@
+import json
+from typing import Dict, Any
+
+def create_eslint_config(config: Dict[str, Any], filename: str = ".eslintrc.json") -> bool:
+    """
+    Creates an ESLint configuration file in JSON format.
+    
+    Args:
+        config: Dictionary containing ESLint configuration
+        filename: Output filename (default: .eslintrc.json)
+        
+    Returns:
+        bool: True if successful, False otherwise
+    """
+    try:
+        # Validate basic structure of the config
+        if not all(key in config for key in ["env", "extends", "parserOptions", "rules"]):
+            raise ValueError("Configuration missing required sections")
+            
+        # Write to file with proper formatting
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(config, file, indent=2, ensure_ascii=False)
+            
+        print(f"Successfully created {filename}")
+        return True
+        
+    except json.JSONEncodeError as e:
+        print(f"Invalid JSON configuration: {e}")
+    except IOError as e:
+        print(f"File I/O error: {e}")
+    except ValueError as e:
+        print(f"Configuration error: {e}")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        
+    return False
+
+# Default ESLint configuration
+DEFAULT_ESLINT_CONFIG = {
+    "env": {
+        "browser": True,
+        "node": True,
+        "es2021": True
+    },
+    "extends": [
+        "eslint:recommended"
+    ],
+    "parserOptions": {
+        "ecmaVersion": 12,
+        "sourceType": "module"
+    },
+    "rules": {
+        "no-unused-vars": "warn",
+        "no-console": "off",
+        "indent": ["error", 2],
+        "quotes": ["error", "double"],
+        "semi": ["error", "always"]
+    }
+}
+
+if __name__ == "__main__":
+    # Create the ESLint config file using default configuration
+    success = create_eslint_config(DEFAULT_ESLINT_CONFIG)
+    
+    if not success:
+        exit(1)

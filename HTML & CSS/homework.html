@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Homework Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Math Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f1220;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.15);
+      --accent: #6ae3ff;
+      --text: #ffffff;
+      --muted: #b0b6d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b1f3b, #0f1220);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 95%;
+      max-width: 1100px;
+      height: 90vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    select, button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Chat */
+    .chat-container {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #6ae3ff, #4aa3ff);
+      color: #000;
+    }
+
+    .ai {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>🧠 AI Homework</h2>
+
+    <label>Subject</label>
+    <select id="subject">
+      <option>Math</option>
+      <option>Science</option>
+      <option>History</option>
+      <option>English</option>
+      <option>Computer Science</option>
+    </select>
+
+    <label>Mode</label>
+    <select id="mode">
+      <option>Explain Step-by-Step</option>
+      <option>Solve the Problem</option>
+      <option>Check My Work</option>
+      <option>Create a Quiz</option>
+    </select>
+
+    <button onclick="clearChat()">🗑️ New Homework</button>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-container">
+    <div class="chat-header">
+      AI Tutor — Always Ready 📚
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message ai">
+        Hi! 👋 I’m your AI homework assistant.  
+        Ask me anything — math problems, essays, science concepts, or code!
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input id="input" placeholder="Type your homework question here..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const messages = document.getElementById("messages");
+  const input = document.getElementById("input");
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    simulateAIResponse(text);
+  }
+
+  function addMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = `message ${sender}`;
+    div.innerHTML = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    MathJax.typesetPromise();
+  }
+
+  function simulateAIResponse(userText) {
+    const subject = document.getElementById("subject").value;
+    const mode = document.getElementById("mode").value;
+
+    const thinking = document.createElement("div");
+    thinking.className = "message ai";
+    thinking.textContent = "🤖 Thinking...";
+    messages.appendChild(thinking);
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+      thinking.remove();
+
+      let response = `
+        <strong>Subject:</strong> ${subject}<br>
+        <strong>Mode:</strong> ${mode}<br><br>
+        Let’s work through this together! 👇<br><br>
+        <em>${userText}</em><br><br>
+        Example explanation:<br>
+        If this is a math problem, I’ll break it down step-by-step.
+        For example: \$begin:math:text$ 2x \+ 4 \= 10 \\$end:math:text$<br>
+        Subtract 4 → \$begin:math:text$2x \= 6\\$end:math:text$<br>
+        Divide by 2 → \$begin:math:text$x \= 3\\$end:math:text$
+      `;
+
+      addMessage(response, "ai");
+    }, 1200);
+  }
+
+  function clearChat() {
+    messages.innerHTML = `
+      <div class="message ai">
+        New session started 🚀  
+        What homework are we tackling today?
+      </div>
+    `;
+  }
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
